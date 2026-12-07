@@ -27,6 +27,18 @@ dotnet build .\Dracula.csproj -c Release -p:Sts2Path="C:\path\to\Slay the Spire 
 
 Godot resources live under `Dracula/`, while the C# implementation lives under `DraculaCode/`.
 
+## Automated builds
+
+`build.ps1` validates the repository, compiles the C# project, exports the Godot PCK, assembles the installable folder, creates a versioned ZIP, and writes a SHA-256 checksum.
+
+```powershell
+.\build.cmd -Sts2Path "C:\path\to\Slay the Spire 2" -GodotPath "C:\path\to\godot.exe"
+```
+
+Use `-SkipPck` for a DLL-only build or `-NoRestore` when NuGet packages are already restored. Generated artifacts are written to `release/` and are intentionally excluded from Git.
+
+GitHub Actions runs `tools/validate-project.ps1` on every push and pull request. Compilation remains local because the game assemblies required by the mod SDK are not redistributed in this repository.
+
 ## Installation
 
 Release archives contain a `Dracula` folder with the compiled DLL, PCK, and manifest. Copy that folder into the game's `mods` directory and enable it from the Mods menu.
