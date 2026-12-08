@@ -1,21 +1,30 @@
 # Dracula for Slay the Spire 2
 
-Dracula is a custom playable character built with C#, .NET, Godot, and BaseLib. His card pool centers on **Blood**, a combat resource generated through aggressive play and calculated HP sacrifice.
+Play as Dracula and trade health for Blood to power up your deck. Your Crimson Signet starts each fight with 2 Blood. At 3 Blood, Night Claw strikes twice and Mist Guard grants block twice.
 
-## Features
+[Download on Nexus Mods](https://www.nexusmods.com/slaythespire2/mods/1667?tab=files) · [Downloads](#downloads) · [Installation](#installation) · [Image gallery](https://www.nexusmods.com/slaythespire2/mods/1667?tab=images)
 
-- Custom selectable character with 72 starting HP
-- Ten-card starter deck and 15 upgradeable cards
-- Blood resource and threshold-based card effects
-- Crimson Signet starter relic
-- Custom character-selection artwork, icons, and combat poses
-- English localization
+[![Dracula mod preview](https://staticdelivery.nexusmods.com/mods/8916/images/1667/1667-1796345182-583222486.png)](https://www.nexusmods.com/slaythespire2/mods/1667?tab=images)
 
-## Requirements
+<a href="https://staticdelivery.nexusmods.com/mods/8916/images/1667/1667-1796345201-1222900451.png"><img src="https://staticdelivery.nexusmods.com/mods/8916/images/1667/1667-1796345201-1222900451.png" width="48%" alt="Dracula mod gallery image 2"></a>
+<a href="https://staticdelivery.nexusmods.com/mods/8916/images/1667/1667-1796345208-1894653196.png"><img src="https://staticdelivery.nexusmods.com/mods/8916/images/1667/1667-1796345208-1894653196.png" width="48%" alt="Dracula mod gallery image 3"></a>
 
-- Slay the Spire 2 public beta v0.111.1 or newer
-- BaseLib v3.4.9 or newer
-- .NET SDK compatible with the current game and BaseLib toolchain
+## Downloads
+
+<!-- nexus-downloads:start -->
+**50 total downloads** · **41 unique downloads** on Nexus Mods as of 2026-12-08.
+<!-- nexus-downloads:end -->
+
+[View current download stats](https://www.nexusmods.com/slaythespire2/mods/1667?tab=stats) · [Nexus Mods listing](https://www.nexusmods.com/slaythespire2/mods/1667)
+
+## Installation
+
+1. Install the Slay the Spire 2 mod loader and BaseLib v3.4.9 or newer. The mod targets the public beta v0.111.1 or newer.
+2. Download the main archive from the [Files tab](https://www.nexusmods.com/slaythespire2/mods/1667?tab=files).
+3. Extract the included `Dracula` folder into the game's `mods` directory.
+4. Enable Dracula in the Mods menu, start a Standard Run, and select Dracula.
+
+Dracula starts with 72 HP and a ten-card deck. The mod includes 15 upgradeable cards, custom combat poses, and English localization.
 
 ## Development
 
@@ -38,10 +47,6 @@ Godot resources live under `Dracula/`, while the C# implementation lives under `
 Use `-SkipPck` for a DLL-only build or `-NoRestore` when NuGet packages are already restored. Generated artifacts are written to `release/` and are intentionally excluded from Git.
 
 GitHub Actions runs `tools/validate-project.ps1` on every push and pull request. Compilation remains local because the game assemblies required by the mod SDK are not redistributed in this repository.
-
-## Installation
-
-Release archives contain a `Dracula` folder with the compiled DLL, PCK, and manifest. Copy that folder into the game's `mods` directory and enable it from the Mods menu.
 
 ## Status
 
