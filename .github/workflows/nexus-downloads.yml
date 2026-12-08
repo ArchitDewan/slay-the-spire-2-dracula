@@ -1,0 +1,60 @@
+name: Update README download count
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nexus-downloads.yml']
+permissions:
+  contents: read
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh total from Nexus Mods
+        shell: python
+        run: |
+          from datetime import datetime, timezone
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import re
+
+          class Text(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.parts = []
+              def handle_data(self, value):
+                  self.parts.append(value.strip())
+
+          page = Text()
+          url = 'https://www.nexusmods.com/slaythespire2/mods/1667'
+          with urlopen(Request(url, headers={'User-Agent': 'Dracula mod README updater'}), timeout=30) as response:
+              page.feed(response.read().decode('utf-8'))
+          match = re.search(r'\bTotal DLs\s+([0-9][0-9,]*)(?=\s|$)', ' '.join(page.parts))
+          if not match:
+              raise SystemExit('Nexus did not return an exact total download count')
+          total = int(match[1].replace(',', ''))
+          path = Path('README.md')
+          original = path.read_text()
+          pattern = r'(<!-- nexus-downloads:start -->\n)\*\*([\d,]+) total downloads\*\* on Nexus Mods as of \d{4}-\d{2}-\d{2}\.(\n<!-- nexus-downloads:end -->)'
+          block, = list(re.finditer(pattern, original))
+          if total != int(block[2].replace(',', '')):
+              today = datetime.now(timezone.utc).date()
+              line = f'**{total:,} total downloads** on Nexus Mods as of {today}.'
+              path.write_text(original[:block.start()] + block[1] + line + block[3] + original[block.end():])
+      - name: Commit changed count
+        run: |
+          if ! git diff --quiet -- README.md; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add README.md
+            git commit -m 'Update Nexus download count'
+            git push
+          fi
