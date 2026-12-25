@@ -12,7 +12,7 @@ Play as Dracula and trade health for Blood to power up your deck. Your Crimson S
 ## Downloads
 
 <!-- nexus-downloads:start -->
-**149 total downloads** on Nexus Mods as of 2026-12-25.
+**150 total downloads** on Nexus Mods as of 2026-12-25.
 <!-- nexus-downloads:end -->
 
 [View current download stats](https://www.nexusmods.com/slaythespire2/mods/1667?tab=stats) · [Nexus Mods listing](https://www.nexusmods.com/slaythespire2/mods/1667)
